@@ -1,0 +1,9 @@
+{
+  "watch": ["index.js", "routes", "controllers", "models", "lib", "services", "utils", "emails", "config"],
+  "ignore": [
+    "node_modules",
+    "../ems",
+    ".env",
+    "*.log"
+  ]
+}

@@ -1,0 +1,459 @@
+/* @import "tailwindcss"; */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  overflow-x: hidden;
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
+.employee-viewdetail button.transition-colors{
+      border-bottom: 1px solid #ebe8e8;
+          padding-top: 2px;
+    padding-bottom: 2px;
+
+}
+
+
+
+
+
+:root {
+  /* ── HRMS Design System Palette ─────────────────────────────── */
+  --color-primary:         #474972;   /* brand / sidebar */
+  --color-primary-hover:   #3d3f62;
+  --color-action:          #55608C;   /* primary buttons, action icons */
+  --color-action-hover:    #474972;
+  --color-secondary:       #65638B;   /* secondary buttons, muted icons */
+  --color-secondary-hover: #55608C;
+  --color-accent:          #9A9AC1;   /* light accent, badges */
+  --color-accent-bg:       rgba(154,154,193,0.12);
+}
+
+/* Custom animations for dashboard */
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: -200px 0;
+  }
+
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+
+@keyframes blob {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  25% {
+    transform: translate(20px, -20px) scale(1.1);
+  }
+
+  50% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+
+  75% {
+    transform: translate(10px, 10px) scale(1.05);
+  }
+}
+
+.animate-slide-down {
+  animation: slide-down 0.3s ease-out;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.3s ease-out;
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 0px, #f8f8f8 40px, #f0f0f0 80px);
+  background-size: 200px 100%;
+  animation: skeleton-loading 1.2s ease-in-out infinite;
+}
+
+/* Transitions scoped to interactive elements only.
+   Applying transition to * caused all DOM elements to carry 9 transition
+   properties, dramatically increasing main-thread style recalculation time
+   (TBT). Structural divs, spans, etc. have no hover/focus states and do
+   not need transition tracking. Tailwind utility classes (transition-colors,
+   transition-all, etc.) handle per-element overrides explicitly. */
+a, button, label,
+input, select, textarea,
+[role="button"], [role="tab"], [role="menuitem"],
+.btn-primary, .btn-secondary, .tbl-btn-view {
+  transition-property: color, background-color, border-color, opacity, box-shadow, transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+
+/* Custom scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #55608C;
+  border-radius: 10px;
+}
+
+/* Custom Toastify Styling */
+.Toastify__toast-container {
+  width: 380px !important;
+  padding: 1rem !important;
+}
+
+.Toastify__toast {
+  border-radius: 1.25rem !important;
+  padding: 1.25rem !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02) !important;
+  font-family: inherit !important;
+  margin-bottom: 0.75rem !important;
+  border: 1px solid rgba(0, 0, 0, 0.05) !important;
+  min-height: auto !important;
+}
+
+.Toastify__toast--success {
+  background: #F0FDF4 !important;
+  color: #166534 !important;
+  border-color: #DCFCE7 !important;
+}
+
+.Toastify__toast--error {
+  background: #FEF2F2 !important;
+  color: #991B1B !important;
+  border-color: #FEE2E2 !important;
+}
+
+.Toastify__toast--warning {
+  background: #FFFBEB !important;
+  color: #92400E !important;
+  border-color: #FEF3C7 !important;
+}
+
+.Toastify__toast--info {
+  background: #f0f0f7 !important;
+  color: #474972 !important;
+  border-color: #c8c8e0 !important;
+}
+
+.Toastify__toast-body {
+  padding: 0 !important;
+  margin: 0 !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+}
+
+.Toastify__toast-icon {
+  width: 20px !important;
+  margin-inline-end: 12px !important;
+}
+
+.Toastify__close-button {
+  color: currentColor !important;
+  opacity: 0.4 !important;
+  align-self: center !important;
+}
+
+.Toastify__close-button:hover {
+  opacity: 1 !important;
+}
+
+.Toastify__progress-bar {
+  height: 3px !important;
+  opacity: 0.6 !important;
+}
+
+.Toastify__progress-bar--success {
+  background: #22C55E !important;
+}
+
+.Toastify__progress-bar--error {
+  background: #EF4444 !important;
+}
+
+.Toastify__progress-bar--warning {
+  background: #F59E0B !important;
+}
+
+.Toastify__progress-bar--info {
+  background: #3B82F6 !important;
+}
+
+/* PDF Rendering Overrides for Compatibility */
+.pdf-rendering,
+.pdf-rendering * {
+  /* Force standard HEX/RGB colors for all critical properties */
+  border-color: #d1d5db !important;
+  outline-color: #d1d5db !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  backdrop-filter: none !important;
+  filter: none !important;
+
+  /* Reset Tailwind-specific variables that often use oklch */
+  --tw-ring-color: #d1d5db !important;
+  --tw-shadow: 0 0 #0000 !important;
+  --tw-bg-opacity: 1 !important;
+  --tw-text-opacity: 1 !important;
+  --tw-border-opacity: 1 !important;
+}
+
+#payslip-content.pdf-rendering {
+  border: 1.5px solid #d1d5db !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background-color: #ffffff !important;
+}
+
+/* Payslip Border Visibility & Table Structure Enhancement */
+#payslip-content {
+  border-width: 1.5px !important;
+}
+#payslip-content .border-t {
+  border-top-width: 1.5px !important;
+}
+#payslip-content .border-b {
+  border-bottom-width: 1.5px !important;
+}
+#payslip-content .border-r {
+  border-right-width: 1.5px !important;
+}
+#payslip-content .border-l {
+  border-left-width: 1.5px !important;
+}
+#payslip-content .border {
+  border-width: 1.5px !important;
+}
+
+/* On screen outer payslip container border thickness */
+div.overflow-y-auto.border-black\/20 {
+  border-width: 1.5px !important;
+}
+
+/* Ensure these common Tailwind utility classes work in PDF mode */
+.pdf-rendering .bg-white {
+  background-color: #ffffff !important;
+}
+
+.pdf-rendering .text-gray-900 {
+  color: #111827 !important;
+}
+
+.pdf-rendering .text-gray-600 {
+  color: #4b5563 !important;
+}
+
+.pdf-rendering .text-gray-400 {
+  color: #9ca3af !important;
+}
+
+/* --- Box-Sizing Protection Globally --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* --- SVG & Icon Rendering Optimization --- */
+svg {
+  shape-rendering: geometricPrecision;
+  backface-visibility: hidden;
+  display: inline-block !important;
+  flex-shrink: 0 !important;
+}
+
+/* --- Centered Safe Icon Wrapper Class --- */
+.dashboard-icon-container {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  overflow: visible !important;
+}
+
+.dashboard-icon-container svg {
+  overflow: visible !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+}
+
+/* --- Sidebar Zoom Compression Safeguard --- */
+.sidebar-container {
+  width: 256px !important; /* Original w-64 */
+  min-width: 240px !important;
+}
+
+/* --- Text Overflow Protection --- */
+.text-truncate-safe {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   HRMS DESIGN SYSTEM — Reusable Component Utilities
+
+/* ── Buttons ──────────────────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.875rem;
+  background-color: #55608C;
+  color: #ffffff;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 2px rgba(71,73,114,0.15);
+  transition: background-color 150ms ease, box-shadow 150ms ease;
+  white-space: nowrap;
+}
+.btn-primary:hover {
+  background-color: #474972;
+  box-shadow: 0 2px 6px rgba(71,73,114,0.25);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.875rem;
+  background-color: #f1f1f7;
+  color: #65638B;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  border-radius: 0.5rem;
+  border: 1px solid #d8d8eb;
+  transition: background-color 150ms ease, color 150ms ease;
+  white-space: nowrap;
+}
+.btn-secondary:hover {
+  background-color: #e4e4f0;
+  color: #474972;
+}
+
+/* ── Icon colours ─────────────────────────────────────────────── */
+.icon-primary   { color: #55608C; }
+.icon-secondary { color: #65638B; }
+.icon-accent    { color: #9A9AC1; }
+
+/* ── Accent badge / chip ──────────────────────────────────────── */
+.badge-brand {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.625rem;
+  background-color: rgba(154,154,193,0.15);
+  color: #474972;
+  border: 1px solid rgba(154,154,193,0.35);
+  border-radius: 9999px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+/* ── Input / form focus ───────────────────────────────────────── */
+.input-brand {
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.input-brand:focus {
+  border-color: #55608C;
+  box-shadow: 0 0 0 3px rgba(85,96,140,0.15);
+}
+
+/* ── Table action button (compact, used in DataTable cells) ───── */
+.tbl-btn-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.625rem;
+  background-color: #55608C;
+  color: #ffffff;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  border-radius: 0.5rem;
+  transition: background-color 150ms ease;
+}
+.tbl-btn-view:hover { background-color: #474972; }
+
+/* ── Visiting Card 3D Flip Utilities ────────────────────────── */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
